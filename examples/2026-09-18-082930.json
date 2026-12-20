@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "image": "2026-09-18-082930.png",
+  "width": 682,
+  "height": 569,
+  "calibration": null,
+  "knowns": [
+    {
+      "feature": "synagogue-face",
+      "dimension": "width",
+      "value": 8.42,
+      "unit": "m"
+    },
+    {
+      "feature": "synagogue-face",
+      "dimension": "wall-height",
+      "value": 5.87,
+      "unit": "m"
+    },
+    {
+      "feature": "building",
+      "dimension": "depth",
+      "value": 25.0,
+      "unit": "m"
+    },
+    {
+      "feature": "synagogue-face",
+      "dimension": "wall-colour",
+      "value": "#c9b28c",
+      "unit": "hex"
+    },
+    {
+      "feature": "synagogue-face",
+      "dimension": "roof-colour",
+      "value": "#7a6248",
+      "unit": "hex"
+    }
+  ],
+  "polylines": {
+    "synagogue-face": {
+      "closed": true,
+      "image_points": [
+        [
+          155.34,
+          548.52
+        ],
+        [
+          329.45,
+          549.65
+        ],
+        [
+          322.05,
+          299.86
+        ],
+        [
+          238.98,
+          262.88
+        ],
+        [
+          154.77,
+          344.81
+        ]
+      ],
+      "plane_points_mm": [],
+      "architecture_points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          8.42,
+          0.0
+        ],
+        [
+          8.42,
+          5.8717
+        ],
+        [
+          4.7139,
+          7.4681
+        ],
+        [
+          0.0,
+          5.8717
+        ]
+      ],
+      "3d": {
+        "type": "gabled-wall",
+        "vertices_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            8.42,
+            0.0,
+            0.0
+          ],
+          [
+            8.42,
+            5.8717,
+            0.0
+          ],
+          [
+            4.7139,
+            7.4681,
+            0.0
+          ],
+          [
+            0.0,
+            5.8717,
+            0.0
+          ]
+        ]
+      }
+    }
+  },
+  "rear_faces": {
+    "synagogue-face": {
+      "derived_from": "synagogue-face",
+      "depth_m": 25.0,
+      "architecture_points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          8.42,
+          0.0
+        ],
+        [
+          8.42,
+          5.8717
+        ],
+        [
+          4.7139,
+          7.4681
+        ],
+        [
+          0.0,
+          5.8717
+        ]
+      ],
+      "3d": {
+        "type": "gabled-wall",
+        "vertices_m": [
+          [
+            0.0,
+            0.0,
+            -25.0
+          ],
+          [
+            8.42,
+            0.0,
+            -25.0
+          ],
+          [
+            8.42,
+            5.8717,
+            -25.0
+          ],
+          [
+            4.7139,
+            7.4681,
+            -25.0
+          ],
+          [
+            0.0,
+            5.8717,
+            -25.0
+          ]
+        ]
+      }
+    }
+  },
+  "torah_shapes": {}
+}
