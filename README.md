@@ -176,6 +176,7 @@ The following documents describe the town-modelling architecture and building in
 
 - [Layer setup](doc/layer-setup.md) — technical SVG layer specification, metadata and coordinate matching.
 - [Town map setup](doc/map-setup.md) — SVG layers, geographical metadata and town geometry.
+- [Building GLB assets](doc/building-glb.md) — portable textured building models and integration with SVG and JSON.
 - [Building setup](doc/building-setup.md) — individual building geometry and integration into the town map.
 - [Temporal setup](doc/temperal-setup.md) — dated town snapshots, historical feature lifespans and preservation of earlier states.
 
