@@ -16,17 +16,11 @@ Old Jewish Town Modeller aims to provide practical tools for reconstructing thes
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A[Historical photographs] --> B[Interactive geometry tracing]
-    K[Known measurements] --> C[Perspective correction and metric geometry]
-    B --> C
-    C --> D[Architectural JSON]
-    D --> E[Blender exporter]
-    E --> F[3D building model]
-    D --> G[Future architectural pattern analysis]
-    D --> H[Future web visualisation]
-```
+![Town modelling data layers](images/data-layers.svg)
+
+The town is described by a single SVG map containing named layers for terrain, ground, water, roads, streets, blocks and building footprints. All layers share a common metric scale and geographical reference. Individual architectural models are linked to their footprints.
+
+See [Layer setup](doc/layer-setup.md) for the technical SVG specification.
 
 The basic geometric representation is deliberately simple: **named faces and polylines containing points**.
 
@@ -175,6 +169,14 @@ Planned and experimental areas include:
 - Three.js visualisation of reconstructed buildings and towns.
 - Comparison of arch geometry, façade proportions, recurring dimensions and possible historical construction modules.
 - Reconstruction of historical streets, marketplaces and town layouts.
+
+## Design documentation
+
+The following documents describe the town-modelling architecture and building integration. The SVG layer specification defines the design; the current software capabilities are listed above.
+
+- [Layer setup](doc/layer-setup.md) — technical SVG layer specification, metadata and coordinate matching.
+- [Town map setup](doc/map-setup.md) — SVG layers, geographical metadata and town geometry.
+- [Building setup](doc/building-setup.md) — individual building geometry and integration into the town map.
 
 ## Design principles
 
