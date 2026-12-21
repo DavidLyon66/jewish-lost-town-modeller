@@ -16,14 +16,12 @@ Old Jewish Town Modeller aims to provide practical tools for reconstructing thes
 
 ## How it works
 
-![File storage](doc/file-storage.md)
-Assets are created and stored each in a structured directory. 
-
 ![Town modelling data layers](images/data-layers.svg)
 
 The town is described by a single SVG map containing named layers for terrain, ground, water, roads, streets, blocks and building footprints. All layers share a common metric scale and geographical reference. Individual architectural models are linked to their footprints.
 
 See [Layer setup](doc/layer-setup.md) for the technical SVG specification.
+See [File storage](doc/file-storage.md) for how Assets are stored in their own structured directory. 
 
 The basic geometric representation is deliberately simple [Architectural geometry](doc/architecture-geometry.md) — layered extrusions, solids and holes, floorplans, roof geometry and rotary extrusions.
 
