@@ -24,6 +24,8 @@ See [Layer setup](doc/layer-setup.md) for the technical SVG specification.
 
 The basic geometric representation is deliberately simple: **named faces and polylines containing points**.
 
+- [Architectural geometry](doc/architecture-geometry.md) — layered extrusions, solids and holes, floorplans, roof geometry and rotary extrusions.
+
 Original image coordinates are retained alongside derived metric coordinates. Independently supplied measurements, referred to as *knowns*, provide constraints for reconstructing the building.
 
 The JSON representation is independent of Blender, allowing the same architectural data to be used by other modelling, analysis and visualisation tools.
