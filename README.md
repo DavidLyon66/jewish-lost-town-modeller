@@ -47,7 +47,7 @@ The software is currently experimental. Reconstruction accuracy depends on the q
 
 | Program | Description |
 | --- | --- |
-| `src/tracegeometry.py` | Interactive OpenCV architectural geometry tracer. |
+| `trace-structure.py` | Interactive OpenCV architectural geometry tracer. |
 | `exportblender.py`   | Converts architectural JSON into a Blender Python script. |
 | `examples/` | Sample photograph, architectural JSON and generated Blender scripts. |
 
@@ -70,7 +70,7 @@ python -m pip install -r requirements.txt
 ### 1. Trace a building
 
 ```bash
-python src/tracegeometry.py examples/2026-09-18-082930.png
+python trace-structure.py examples/2026-09-18-082930.png
 ```
 
 Create a named polyline, such as `synagogue-face`, and trace the building outline. For a simple gabled façade, select the five points in this order:
@@ -177,9 +177,9 @@ The following documents describe the town-modelling architecture and building in
 
 - [Layer setup](doc/layer-setup.md) — technical SVG layer specification, metadata and coordinate matching.
 - [Town map setup](doc/map-setup.md) — SVG layers, geographical metadata and town geometry.
-- [Building GLB assets](doc/building-glb.md) — portable textured building models and integration with SVG and JSON.
-- [Building setup](doc/building-setup.md) — individual building geometry and integration into the town map.
-- [Temporal setup](doc/temperal-setup.md) — dated town snapshots, historical feature lifespans and preservation of earlier states.
+- [Structure GLB assets](doc/structure-glb.md) — portable textured structure models and integration with SVG and JSON.
+- [Structure setup](doc/structure-setup.md) — individual structure geometry and integration into the town map.
+- [Temporal setup](doc/temporal-setup.md) — dated town snapshots, historical feature lifespans and preservation of earlier states.
 
 ## Design principles
 

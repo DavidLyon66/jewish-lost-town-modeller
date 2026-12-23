@@ -99,7 +99,7 @@ Roads and streets form surfaces from their centre lines and widths. Intersection
 
 Each footprint has a stable ID. The optional `data-model` attribute references an architectural JSON file relative to the SVG document. The footprint determines the location and orientation; the linked model supplies detailed architectural geometry. Model placement requires a consistent local anchor and orientation; do not silently distort a measured building to fit a footprint. Without a linked model, the footprint and `data-height` define a simple extruded building shell.
 
-See [Building setup](building-setup.md) for the architectural model and [Town map setup](map-setup.md) for the overall map workflow.
+See [Structure setup](structure-setup.md) for the architectural model and [Town map setup](map-setup.md) for the overall map workflow.
 
 ## Blender conversion
 

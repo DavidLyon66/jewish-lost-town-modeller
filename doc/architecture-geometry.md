@@ -320,7 +320,7 @@ The resulting building is exported as a GLB asset containing geometry, materials
 
 The GLB asset can subsequently be incorporated into a larger town model.
 
-See [Building GLB assets](building-glb.md).
+See [Structure GLB assets](structure-glb.md).
 
 The source architectural drawings remain independent of the generated mesh, allowing the building to be modified and regenerated at different levels of geometric detail.
 
@@ -352,7 +352,7 @@ The geometric operations described in this document establish the design specifi
 
 ## Related documentation
 
-- [Building setup](building-setup.md)
-- [Building GLB assets](building-glb.md)
+- [Structure setup](structure-setup.md)
+- [Structure GLB assets](structure-glb.md)
 - [Town map setup](map-setup.md)
 - [Town data layers](layer-setup.md)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""exportblender.py - turn a tracegeometry JSON into a Blender Python script.
+"""exportblender.py - turn a trace-structure JSON into a Blender Python script.
 
 Usage:
     python exportblender.py <json-input> <blender-output.py>
@@ -180,8 +180,8 @@ run()
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="Export a tracegeometry JSON as a Blender Python script.")
-    ap.add_argument("json_in", help="tracegeometry JSON (from the tracer's S key)")
+        description="Export a trace-structure JSON as a Blender Python script.")
+    ap.add_argument("json_in", help="trace-structure JSON (from the tracer's S key)")
     ap.add_argument("output", help="Blender script file to write (e.g. building.py)")
     args = ap.parse_args(argv)
 

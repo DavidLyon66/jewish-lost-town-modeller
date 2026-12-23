@@ -73,4 +73,4 @@ The earlier raster-based building-footprint experiment provides a starting point
 
 The supplied SVG illustrations are explanatory diagrams, not yet machine-readable town maps following this proposed schema.
 
-See [Building setup](building-setup.md) for linking footprints to individual architectural models.
+See [Structure setup](structure-setup.md) for linking footprints to individual architectural models.
