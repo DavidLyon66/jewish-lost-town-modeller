@@ -6,7 +6,7 @@
 
 An open-source project for reconstructing and analysing historical Jewish architecture, buildings, streets and towns from archival photographs, architectural geometry and known measurements.
 
-The project uses Python, OpenCV and Blender to turn historical photographs into measurable, editable three-dimensional architectural models.
+The project uses Python, OpenCV, Trimesh and Three.js to turn historical photographs into measurable, editable three-dimensional architectural models.
 
 ## Motivation
 
@@ -39,6 +39,8 @@ The JSON representation is independent of Blender, allowing the same architectur
 - Recording independent known measurements, including façade width, wall height and building depth.
 - Derivation of metric façade coordinates and simple rear-wall geometry.
 - Saving and reloading architectural data in JSON format.
+- Generation of textured GLB models with embedded façade images.
+- Interactive Three.js viewing of GLB models in a browser.
 - Generation of Blender Python scripts for constructing simple building shells.
 
 The software is currently experimental. Reconstruction accuracy depends on the quality of the photographs, the supplied measurements and the geometric assumptions used.
@@ -48,8 +50,10 @@ The software is currently experimental. Reconstruction accuracy depends on the q
 | Program | Description |
 | --- | --- |
 | [Structure Tracer](doc/trace_structure.md) | Interactive photographic tracing and metric geometry extraction. |
+| [Structure Builder](doc/build_structure.md) | Generates textured GLB models from architectural JSON. |
+| [Asset Viewer](doc/viewasset.md) | Displays GLB models in an interactive Three.js scene. |
 | `exportblender.py`   | Converts architectural JSON into a Blender Python script. |
-| `examples/` | Sample photograph, architectural JSON and generated Blender scripts. |
+| `examples/` | Sample photograph, architectural JSON and generated models. |
 
 ## Getting started - The easy way
 
@@ -68,21 +72,28 @@ Step 3 — Install the requirements
 python -m pip install -r requirements.txt
 ```
 
+### Run the example
+
+```bash
+python trace-structure.py examples/2026-09-18-082930.png
+```
+
+Dismiss help with Enter, press **R**, select the saved face and confirm. Save with **S** and quit with **Q**.
+
+```bash
+python build-structure.py examples/2026-09-18-082930.json
+python viewasset.py examples/2026-09-18-082930.glb
+```
+
 ### Without Conda
 
-Requirements:
-
-- Python 3
-- NumPy
-- OpenCV with desktop GUI support
-- Blender Python API (`bpy`), for standalone Blender scripting
-- Blender desktop application, for interactive viewing and editing of 3D models
-
-Install the Python dependencies from the repository root using a Python version supported by `bpy`:
+Use Python 3.12 with desktop GUI support and install the dependencies from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+The tested requirements are NumPy, OpenCV, Trimesh, Shapely, SciPy and Pillow. Blender is optional for editing or inspecting exported models; `bpy` is not required for GLB generation.
 
 ## Development direction
 
@@ -95,7 +106,7 @@ Planned and experimental areas include:
 - Multiple photographs contributing to a shared building model.
 - DXF interchange with architectural modelling tools.
 - Architectural drawings and dimensioned documentation in Blender.
-- Three.js visualisation of reconstructed buildings and towns.
+- Three.js visualisation of complete reconstructed towns.
 - Comparison of arch geometry, façade proportions, recurring dimensions and possible historical construction modules.
 - Reconstruction of historical streets, marketplaces and town layouts.
 
@@ -120,7 +131,7 @@ The following documents describe the town-modelling architecture and building in
 
 ## Project status
 
-Early experimental development. The current focus is the reconstruction of individual buildings from photographs, establishing a reliable architectural data format and improving the Blender export pipeline.
+Early experimental development. The current focus is the reconstruction of individual buildings from photographs, establishing a reliable architectural data format and extending the working photograph-to-textured-GLB pipeline.
 
 Contributions, historical photographs with appropriate reuse permissions, architectural measurements and documented building plans are welcome.
 

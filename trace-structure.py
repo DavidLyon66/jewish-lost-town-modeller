@@ -688,17 +688,76 @@ class App:
             }
         return rear_faces
 
+    def choose_dialog(self, lines, choices, selected=0):
+        """Small keyboard-driven modal in the existing OpenCV window."""
+        font = cv2.FONT_HERSHEY_SIMPLEX
+        self._pan = None
+        cv2.setMouseCallback(WIN, lambda *args: None)
+        try:
+            while True:
+                rows = list(lines) + [""] + [
+                    ("> " if i == selected else "  ") + choice
+                    for i, choice in enumerate(choices)] + [
+                    "", "Up/Down: select   Enter: confirm   Esc: cancel"]
+                width = max(520, max(cv2.getTextSize(t, font, 0.65, 1)[0][0]
+                                     for t in rows) + 48)
+                panel = np.full((max(220, 38 * len(rows) + 32), width, 3),
+                                (44, 40, 37), np.uint8)
+                for i, text in enumerate(rows):
+                    color = (160, 220, 160) if i == len(lines) + 1 + selected else (235, 235, 235)
+                    cv2.putText(panel, text, (24, 32 + i * 38), font,
+                                0.65, color, 1, cv2.LINE_AA)
+                cv2.imshow(WIN, panel)
+                k = cv2.waitKeyEx(30)
+                if k in (13, 10):
+                    return selected
+                if k == 27:
+                    return None
+                if k in (2490368, 65362, 0x01000013):
+                    selected = (selected - 1) % len(choices)
+                elif k in (2621440, 65364, 0x01000015):
+                    selected = (selected + 1) % len(choices)
+                elif k in (ord('y'), ord('Y')) and choices == ["Yes", "No"]:
+                    return 0
+                elif k in (ord('n'), ord('N')) and choices == ["Yes", "No"]:
+                    return 1
+        finally:
+            cv2.setMouseCallback(WIN, self.on_mouse)
+            self.redraw()
+
     def target_five_face(self):
-        for cand in (self.active, self.last_finished):
-            pl = self.polylines.get(cand)
-            if pl and pl.get("closed") and len(pl["pts"]) == 5:
-                return cand
-        name = self.ask("Face name to rectify (5-point closed face):")
-        pl = self.polylines.get(name)
-        if pl and pl.get("closed") and len(pl["pts"]) == 5:
-            return name
-        print(f"[rectify] '{name or '(none)'}' is not a closed 5-point face")
-        return None
+        names = [name for name, pl in self.polylines.items()
+                 if pl.get("closed") and len(pl["pts"]) == 5]
+        if not names:
+            self.choose_dialog(["No closed 5-point face available.",
+                                "Use N to trace a face, then Enter to finish."], ["OK"])
+            return None
+        preferred = next((n for n in (self.active, self.last_finished)
+                          if n in names), names[0])
+        choice = self.choose_dialog(["Select facade to save as a perspective-corrected image:"], names + ["Cancel"],
+                                    names.index(preferred))
+        return names[choice] if choice is not None and choice < len(names) else None
+
+    def has_facade_file(self):
+        return any(os.path.isfile(self.rectified_png_path(name))
+                   and os.path.getsize(self.rectified_png_path(name)) > 0
+                   for name in self.polylines)
+
+    def request_quit(self):
+        if not self.has_facade_file():
+            choice = self.choose_dialog(["No facade file was written. Quit ?", "",
+                                         "Hint: Use 'r' to trace the facade."],
+                                        ["Yes", "No"], selected=1)
+            if choice != 0:
+                return
+        if self.dirty:
+            choice = self.choose_dialog(["Save before quitting?"],
+                                        ["Yes", "No", "Cancel"])
+            if choice is None or choice == 2:
+                return
+            if choice == 0:
+                self.save()
+        self._quit = True
 
     def face_rectify(self, name, pl, write_png=False):
         if not (pl.get("closed") and len(pl["pts"]) == 5):
@@ -765,16 +824,21 @@ class App:
         return os.path.join(d, f"{stem}-{name}-rectified.png")
 
     def write_rectified_png(self, name, H, pts, size):
-        out_w, out_h = size
-        rgb = np.zeros((out_h, out_w, 3), np.uint8)
-        cv2.warpPerspective(self.img, H, (out_w, out_h), dst=rgb)
+        # Include the roof apex above the rectangular wall frame.
+        projected = cv2.perspectiveTransform(np.float32([pts]), H)[0]
+        lo = np.floor(projected.min(axis=0)).astype(int)
+        hi = np.ceil(projected.max(axis=0)).astype(int)
+        out_w, out_h = (hi - lo + 1).tolist()
+        shift = np.array([[1, 0, -lo[0]], [0, 1, -lo[1]], [0, 0, 1]], dtype=float)
+        rgb = cv2.warpPerspective(self.img, shift @ H, (out_w, out_h))
         mask = np.zeros((out_h, out_w), np.uint8)
-        poly = np.array([[int(x), int(y)] for x, y in pts], np.int32)
+        poly = np.rint(projected - lo).astype(np.int32)
         cv2.fillPoly(mask, [poly], 255)
         out = np.dstack([rgb, mask])
         path = self.rectified_png_path(name)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        cv2.imwrite(path, out)
+        if not cv2.imwrite(path, out):
+            raise OSError(f"Could not write {path}")
 
     def rectify_ui(self):
         name = self.target_five_face()
@@ -783,9 +847,15 @@ class App:
             return
         pl = self.polylines[name]
         print(f"[rectify] '{name}' ...")
-        r = self.face_rectify(name, pl, write_png=True)
+        try:
+            r = self.face_rectify(name, pl, write_png=True)
+        except (OSError, cv2.error) as exc:
+            print(f"[rectify] {exc}")
+            self.choose_dialog(["Could not write facade image.", "See terminal for details."], ["OK"])
+            return
         if r is None:
             print("[rectify] failed - the face corners are degenerate")
+            self.choose_dialog(["Rectification failed: degenerate face corners."], ["OK"])
             return
         out = self.rectified_png_path(name)
         if r["final_m"] is None:
@@ -799,6 +869,8 @@ class App:
             for i, p in enumerate(r["final_m"]):
                 print(f"    {i}: {p}")
             print("[rectify]   (p0=lhs-floor, x=width, y=up; POC '3d' = same as XYZ z=0)")
+
+        self.choose_dialog(["Facade image saved:", os.path.basename(out)], ["OK"])
 
     def report_face_metrics(self, name, pl, silent_if_nocalib=True):
         if not pl.get("closed") or len(pl["pts"]) != 5:
@@ -1237,11 +1309,7 @@ class App:
         elif k in (109, 77):
             self.report_all_face_metrics()
         elif k in (113, 81):
-            if self.dirty:
-                ans = self.ask("Save before quitting? (y/n):").lower()
-                if ans.startswith("y"):
-                    self.save()
-            self._quit = True
+            self.request_quit()
         elif k == ord("s"):
             self.view.offy -= 60
         elif k == ord("a"):

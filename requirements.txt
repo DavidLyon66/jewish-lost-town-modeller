@@ -2,3 +2,5 @@ numpy
 opencv-python
 trimesh
 shapely
+scipy
+Pillow
