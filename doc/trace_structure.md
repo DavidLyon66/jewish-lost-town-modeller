@@ -6,18 +6,6 @@ The `trace-structure.py` utility is an interactive OpenCV tool for extracting ar
 
 The original image points are retained as evidence. Metric geometry is derived from the supplied measurements rather than replacing the original trace.
 
-## Installation
-
-From the project directory, create and activate the Conda environment:
-
-```bash
-conda create --solver=classic -n townmodeller python=3.12 pip
-conda activate townmodeller
-python -m pip install -r requirements.txt
-```
-
-The requirements are `numpy`, `opencv-python`, `trimesh` and `shapely`. Blender is optional and is not required to run the tracer.
-
 ## Running the example
 
 ```bash
