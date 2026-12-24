@@ -55,6 +55,7 @@ Controls:
     S                 save JSON
     F                 fit view
     Wheel             zoom      Middle-drag / A S D   pan
+    ? / F1            show graphical help
     Q                 quit (prompts to save if dirty)
 
 If <image>.json exists it is loaded automatically so you can resume editing.
@@ -205,7 +206,8 @@ TRACEGEOMETRY v0.1
   K                 calibrate (A4/A3/custom)
   X                 clear calibration      S   save JSON
   F                 fit view               Q   quit
-  Wheel             zoom                   Middle-drag / A S D  pan
+  ? / F1            graphical help
+  Wheel             zoom                   Middle-drag / A    pan
 """
 
 
@@ -285,6 +287,7 @@ class App:
         self._cursor = None
         self._pan = None
         self._quit = False
+        self.show_help = True
 
         self.load()
         self.print_help()
@@ -836,6 +839,7 @@ class App:
             return
         if len(pl["pts"]) >= 3:
             pl["closed"] = True
+        finished = self.active
         self.last_finished = finished
         print(f"[polyline] finished '{finished}' ({len(pl['pts'])} pts"
               f"{', closed' if pl['closed'] else ''})")
@@ -1130,6 +1134,9 @@ class App:
               f"plane_points_mm {len(image_points)}, architecture_points {n_arch}")
 
     def on_mouse(self, evt, x, y, flags, param):
+        if self.show_help or y >= self.canvas_h:
+            self._pan = None
+            return
         if evt == cv2.EVENT_MOUSEWHEEL:
             try:
                 delta = cv2.getMouseWheelDelta(flags)
@@ -1162,6 +1169,17 @@ class App:
             return
 
     def after_key(self, k):
+        # F1 codes used by Qt, GTK and Windows HighGUI backends.
+        if k in (ord("?"), 0x01000030, 65470, 0x700000):
+            self.show_help = not self.show_help
+            self._pan = None
+            return
+        if self.show_help:
+            if k in (13, 10, 27):
+                self.show_help = False
+                return
+            if k not in (ord("q"), ord("Q")):
+                return
         if k in (13, 10):
             if self.calib_capture:
                 self.cancel_calibrate()
@@ -1271,7 +1289,55 @@ class App:
             px, py = pts[0]
             self.label(canvas, name, px + 6, py - 6)
 
+    def draw_help(self):
+        # Draw at a fixed logical resolution, then fit the existing window.
+        panel = np.full((740, 1000, 3), (44, 40, 37), np.uint8)
+        white = (240, 240, 240)
+        green = (170, 220, 155)
+        muted = (190, 190, 190)
+
+        def line(text, x, y, size=0.55, color=white, thick=1):
+            cv2.putText(panel, text, (x, y), cv2.FONT_HERSHEY_SIMPLEX,
+                        size, color, thick, cv2.LINE_AA)
+
+        line("Structure Tracer v0.1", 30, 45, 1.05, white, 2)
+        line("Old Jewish Town Modeller", 32, 75, 0.65, muted)
+        line(f"{len(self.polylines)} polylines | {len(self.knowns)} known measurements | "
+             f"{len(self.rear_faces)} rear faces", 32, 112, 0.6, green)
+        line("Getting started - tracing a gabled front face", 32, 153, 0.72, white, 2)
+        steps = [
+            "1. Press N and type a face name in the terminal.",
+            "2. Click: bottom-left, bottom-right, top-right, apex, top-left.",
+            "3. Press Enter to finish the face.",
+            "4. Press H; enter width and wall height in metres in the terminal.",
+            "5. Press Z; enter the building depth in the terminal.",
+            "6. Press S to save the geometry as JSON.",
+        ]
+        for i, text in enumerate(steps):
+            line(text, 32, 185 + i * 28)
+        line("Keyboard and mouse controls", 32, 378, 0.72, white, 2)
+        left = [("N / E", "New / select face"), ("U / right-click", "Undo point"),
+                ("D / L", "Delete / list shapes"), ("G / W", "Trace gate / window"),
+                ("R", "Rectify 5-point face"), ("I", "Known measurement"),
+                ("H / Z", "Face size / depth"), ("M", "Show dimensions")]
+        right = [("K / X", "Calibrate / clear calibration"), ("S / Q", "Save / quit"),
+                 ("F", "Fit image"), ("Wheel", "Zoom"),
+                 ("Middle-drag", "Pan"), ("A", "Pan horizontally"),
+                 ("Enter", "Finish / cancel capture"), ("? / F1", "Show help")]
+        for x, rows in ((32, left), (515, right)):
+            for i, (key, description) in enumerate(rows):
+                y = 414 + i * 29
+                line(key, x, y, 0.49, green)
+                line(description, x + 155, y, 0.49)
+        line("Existing JSON is loaded automatically. Follow prompts in the terminal.",
+             32, 675, 0.55, muted)
+        line("ENTER to continue  |  ? or F1 to toggle help  |  Q to quit",
+             32, 714, 0.65, green, 2)
+        return panel
+
     def draw(self):
+        if self.show_help:
+            return self.draw_help()
         canvas = self.render_view()
         if self.calib_capture:
             for i, (x, y) in enumerate(self.calib_pts):
@@ -1314,12 +1380,18 @@ class App:
                 lx, ly = self.view.to_canvas(*pl["pts"][-1])
                 cv2.line(canvas, (int(lx), int(ly)), (int(self._cursor[0]), int(self._cursor[1])),
                          C_PREVIEW, 1, cv2.LINE_AA)
-        return canvas
+        footer = np.full((32, self.canvas_w, 3), (44, 40, 37), np.uint8)
+        text = "? Help | N New face | S Save | Q Quit"
+        width = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 1)[0][0]
+        scale = min(0.55, 0.55 * max(1, self.canvas_w - 12) / max(1, width))
+        cv2.putText(footer, text, (6, 22), cv2.FONT_HERSHEY_SIMPLEX,
+                    scale, (240, 240, 240), 1, cv2.LINE_AA)
+        return np.vstack((canvas, footer))
 
     def redraw(self):
         if not hasattr(self, "_win_ok"):
             cv2.namedWindow(WIN, cv2.WINDOW_NORMAL)
-            cv2.resizeWindow(WIN, self.canvas_w, self.canvas_h)
+            cv2.resizeWindow(WIN, max(self.canvas_w, 800), max(self.canvas_h + 32, 592))
             cv2.setMouseCallback(WIN, self.on_mouse)
             self._win_ok = True
         cv2.imshow(WIN, self.draw())
@@ -1328,8 +1400,8 @@ class App:
     def run(self):
         self.redraw()
         while not self._quit:
-            k = cv2.waitKey(30) & 0xFF
-            if k != 0xFF:
+            k = cv2.waitKeyEx(30)
+            if k != -1:
                 self.after_key(k)
                 if self._quit:
                     break

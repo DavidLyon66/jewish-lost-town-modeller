@@ -47,7 +47,7 @@ The software is currently experimental. Reconstruction accuracy depends on the q
 
 | Program | Description |
 | --- | --- |
-| `trace-structure.py` | Interactive OpenCV architectural geometry tracer. |
+| [Structure Tracer](doc/trace_structure.md) — Interactive photographic tracing and metric geometry extraction. |
 | `exportblender.py`   | Converts architectural JSON into a Blender Python script. |
 | `examples/` | Sample photograph, architectural JSON and generated Blender scripts. |
 
@@ -66,95 +66,6 @@ Install the Python dependencies from the repository root using a Python version 
 ```bash
 python -m pip install -r requirements.txt
 ```
-
-### 1. Trace a building
-
-```bash
-python trace-structure.py examples/2026-09-18-082930.png
-```
-
-Create a named polyline, such as `synagogue-face`, and trace the building outline. For a simple gabled façade, select the five points in this order:
-
-```text
-                  3
-                 / \
-                /   \
-               4-----2
-               |     |
-               |     |
-               0-----1
-```
-
-| Point | Description |
-| --- | --- |
-| 0 | Lower left corner |
-| 1 | Lower right corner |
-| 2 | Upper right wall corner |
-| 3 | Roof apex |
-| 4 | Upper left wall corner |
-
-### 2. Supply known measurements
-
-| Key | Action |
-| --- | --- |
-| N | Create a named polyline |
-| Enter | Finish the polyline |
-| I | Add a known measurement |
-| H | Enter façade width and wall height |
-| Z | Enter building depth |
-| K | Calibrate using a rectangular reference |
-| R | Rectify a five-point façade |
-| G / W | Trace an arch-topped gate or window |
-| M | Display metric façade dimensions |
-| S | Save architectural JSON |
-| Q | Quit |
-
-The JSON file is saved beside the photograph by default and can be reopened for further editing.
-
-### 3. Generate a Blender model
-
-```bash
-python exportblender.py examples/2026-09-18-082930.json examples/building.py
-```
-
-Open Blender, switch to the Scripting workspace, open the generated `examples/building.py` in the Text Editor and select **Run Script**.
-
-The generated geometry is placed in a collection named `TraceGeometry`. Re-running the generated script rebuilds that collection.
-
-## Architectural data
-
-A known measurement is stored independently of the traced image points. For example:
-
-```json
-{
-  "knowns": [
-    {
-      "feature": "synagogue-face",
-      "dimension": "width",
-      "value": 8.42,
-      "unit": "m"
-    },
-    {
-      "feature": "building",
-      "dimension": "depth",
-      "value": 25.0,
-      "unit": "m"
-    }
-  ]
-}
-```
-
-The principal data fields include:
-
-| Field | Purpose |
-| --- | --- |
-| `image_points` | Original traced photographic coordinates |
-| `knowns` | Independently supplied dimensions and constraints |
-| `plane_points_mm` | Coordinates on a calibrated measurement plane |
-| `architecture_points` | Derived architectural coordinates in metres |
-| `rear_faces` | Derived rear-wall geometry |
-
-These distinctions allow measurements and reconstructions to be revised without discarding the original photographic observations. Estimated dimensions should be distinguished from independently verified measurements in research records.
 
 ## Development direction
 
