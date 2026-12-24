@@ -47,13 +47,29 @@ The software is currently experimental. Reconstruction accuracy depends on the q
 
 | Program | Description |
 | --- | --- |
-| [Structure Tracer](doc/trace_structure.md) — Interactive photographic tracing and metric geometry extraction. |
+| [Structure Tracer](doc/trace_structure.md) | Interactive photographic tracing and metric geometry extraction. |
 | `exportblender.py`   | Converts architectural JSON into a Blender Python script. |
 | `examples/` | Sample photograph, architectural JSON and generated Blender scripts. |
 
-## Getting started
+## Getting started - The easy way
 
-### Requirements
+Step 1 — Create the environment
+```bash
+conda create -n townmodeller python=3.12 pip
+
+Step 2 — Activate the environment
+```bash
+conda activate townmodeller
+```
+
+Step 3 — Install the requirements
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Without Conda
+
+Requirements:
 
 - Python 3
 - NumPy
