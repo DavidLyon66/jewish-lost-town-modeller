@@ -56,6 +56,7 @@ The software is currently experimental. Reconstruction accuracy depends on the q
 Step 1 — Create the environment
 ```bash
 conda create -n townmodeller python=3.12 pip
+```
 
 Step 2 — Activate the environment
 ```bash
