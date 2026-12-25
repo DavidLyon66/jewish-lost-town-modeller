@@ -24,7 +24,7 @@ The preview shows one straight side of the main hall. To reproduce the example, 
 | Window width | 1.20 m | Outer width including the surround. |
 | Window height to crown | 2.20 m | Distance from the sill to the top of the arch. |
 | Sill above ground | 1.10 m | Height of the bottom edge. The example crown sits 3.30 m above ground. |
-| Wall finish | Brick | Choose Brick or Render. |
+| Wall finish | Render | Select Render for the smooth plaster finish shown. |
 | Roof finish | Tile | Choose Tile or Metal. |
 | Roof colour | `#a45739` | Enter a six-digit hex colour. The swatch previews it. |
 
@@ -34,7 +34,7 @@ Click **Save exterior**. The editor writes `exterior.json` beside `structure.jso
 
 ## Build and inspect the exterior
 
-![Three.js view showing the photographic façade, brick side wall with three arched windows and terracotta-coloured roof](../images/synagogue-exterior-model.webp)
+![Three.js view showing the photographic façade, rendered side wall with three arched windows and terracotta-coloured roof](../images/synagogue-exterior-model.webp)
 
 In the same terminal, build the GLB and open it in the viewer:
 
@@ -46,9 +46,9 @@ python viewasset.py "$model_dir/exterior.glb"
 The builder reads the adjacent `exterior.json`. For this example it reports:
 
 ```text
-[exterior] 3 windows per side | Brick walls | Tile roof #a45739
+[exterior] 3 windows per side | Render walls | Tile roof #a45739
 ```
 
-Rotate from the photographed façade toward the long wall to check the sill height, spacing and material scale. The arched glazing and surrounds are shallow panels on the wall surface. The brick and roof patterns repeat at a fixed scale in metres.
+Rotate from the photographed façade toward the long wall to check the sill height, spacing and material scale. The arched glazing and surrounds are shallow panels on the wall surface. The rendered walls have a uniform finish, and the roof tile pattern repeats at a fixed scale in metres.
 
 To try a different finish or window count, reopen the editor, save and rebuild. The output name `exterior.glb` lets you compare the result with the original `structure.glb`.
