@@ -51,6 +51,7 @@ The software is currently experimental. Reconstruction accuracy depends on the q
 | --- | --- |
 | [Structure Tracer](doc/trace_structure.md) | Interactive photographic tracing and metric geometry extraction. |
 | [Face to Synagogue](doc/face2synagogue.md) | Interactive parametric geometry Synagogue Reconstruction. |
+| [Synagogue Exterior](doc/synagogue-exterior.md) | Interactive Synagogue Exterior Reconstruction. |
 | [Structure Builder](doc/build_structure.md) | Generates textured GLB models from architectural JSON. |
 | [Asset Viewer](doc/viewasset.md) | Displays GLB models in an interactive Three.js scene. |
 | `exportblender.py`   | Converts architectural JSON into a Blender Python script. |
