@@ -50,6 +50,7 @@ The software is currently experimental. Reconstruction accuracy depends on the q
 | Program | Description |
 | --- | --- |
 | [Structure Tracer](doc/trace_structure.md) | Interactive photographic tracing and metric geometry extraction. |
+| [Face to Synagogue](doc/face2synagogue.md) | Interactive parametric geometry Synagogue Reconstruction. |
 | [Structure Builder](doc/build_structure.md) | Generates textured GLB models from architectural JSON. |
 | [Asset Viewer](doc/viewasset.md) | Displays GLB models in an interactive Three.js scene. |
 | `exportblender.py`   | Converts architectural JSON into a Blender Python script. |
@@ -80,8 +81,22 @@ python trace-structure.py examples/2026-09-18-082930.png
 
 Dismiss help with Enter, press **R**, select the saved face and confirm. Save with **S** and quit with **Q**.
 
+To build that now, as a simple structure:
+
 ```bash
 python build-structure.py examples/2026-09-18-082930.json
+```
+
+or to reconfigure it with a known Synagogue style:
+
+```bash
+python face2synagogue.py examples/2026-09-18-082930.json
+python build-structure.py examples/2026-09-18-082930.json
+```
+
+Then:
+
+```bash
 python viewasset.py examples/2026-09-18-082930.glb
 ```
 
